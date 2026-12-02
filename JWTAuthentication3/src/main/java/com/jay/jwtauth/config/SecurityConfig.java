@@ -38,6 +38,9 @@ public class SecurityConfig {
                     HttpMethod.POST,
                     "/jwt/authenticate"
                 ).permitAll().requestMatchers("/auth/private").hasAuthority(Permissions.WEATHER_WRITE.name())
+                    .requestMatchers(HttpMethod.GET,"/jwt/**").hasAuthority(Permissions.WEATHER_READ.name())
+                    .requestMatchers(HttpMethod.POST,"/jwt/**").hasAuthority(Permissions.WEATHER_WRITE.name())
+                    .requestMatchers(HttpMethod.DELETE,"/jwt/**").hasAuthority(Permissions.WEATHER_DELETE.name())
                 .anyRequest().authenticated()
             );
 
