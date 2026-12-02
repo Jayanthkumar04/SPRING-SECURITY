@@ -3,6 +3,7 @@ package com.jay.jwtauth.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,14 +29,17 @@ public class JWTAuthController {
 	{
 		System.out.println("inside /jwt/authenticate");
 		try {
-			
-			authManager.authenticate(new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
-			
+
+				authManager.authenticate(new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
+
+			System.out.println("Username and password authenticated successfully");
+
 			return jwtutil.generateToken(authRequest.username);
 			
 			
 		} catch (Exception e) {
-			
+			System.out.println("AUTHENTICATION FAILED");
+			e.printStackTrace();
 			throw e;
 		}
 		

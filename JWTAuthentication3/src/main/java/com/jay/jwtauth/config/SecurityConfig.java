@@ -1,5 +1,6 @@
 package com.jay.jwtauth.config;
 
+import com.jay.jwtauth.entity.Permissions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -36,10 +37,9 @@ public class SecurityConfig {
                 .requestMatchers(
                     HttpMethod.POST,
                     "/jwt/authenticate"
-                ).permitAll()
+                ).permitAll().requestMatchers("/auth/private").hasAuthority(Permissions.WEATHER_WRITE.name())
                 .anyRequest().authenticated()
-            )
-            .httpBasic(withDefaults());
+            );
 
         http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
